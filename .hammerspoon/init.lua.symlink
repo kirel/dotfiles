@@ -1,0 +1,37 @@
+require("hs.ipc")
+
+local screens = {}
+local inTopRight = false
+local lastTrigger = 0
+
+local function refreshScreens()
+    screens = {}
+    for _, s in ipairs(hs.screen.allScreens()) do
+        screens[#screens + 1] = s:fullFrame()
+    end
+end
+
+refreshScreens()
+omniwmScreenWatcher = hs.screen.watcher.new(refreshScreens):start()
+
+omniwmCornerTap = hs.eventtap.new({ hs.eventtap.event.types.mouseMoved }, function(event)
+    local p = event:location()
+    for _, f in ipairs(screens) do
+        if p.x >= f.x and p.x <= f.x + f.w and p.y >= f.y and p.y <= f.y + f.h then
+            local right, top = f.x + f.w - p.x, p.y - f.y
+            if right >= 80 or top >= 80 then
+                inTopRight = false
+            elseif not inTopRight and right <= 12 and top < 12 then
+                local now = hs.timer.secondsSinceEpoch()
+                if now - lastTrigger >= 1.0 then
+                    inTopRight = true
+                    lastTrigger = now
+                    hs.task.new("/Applications/OmniWM.app/Contents/MacOS/omniwmctl", nil,
+                        { "command", "toggle-overview" }):start()
+                end
+            end
+            break
+        end
+    end
+    return false
+end):start()
