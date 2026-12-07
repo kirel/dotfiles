@@ -163,3 +163,4 @@ bindkey -M viins '\es' sesh-sessions
 
 # Added by Antigravity
 export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+
