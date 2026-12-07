@@ -64,6 +64,7 @@ local settings: OmniWMSettings = {
         {
             bundleId = "com.mitchellh.ghostty",
             id = "7876C9EF-437E-4D4F-9C27-B1B02F4AABCE",
+            initialContainerPrimarySpan = 0.6666666666666666,
             minHeight = 48,
             minWidth = 90,
         },
@@ -178,7 +179,7 @@ local settings: OmniWMSettings = {
         fingerCount = 3,
         invertDirection = true,
         mouseWheelSensitivity = 1,
-        overviewGestureEnabled = false,
+        overviewGestureEnabled = true,
         overviewGestureFingerCount = 4,
         scrollEnabled = true,
         scrollModifierKey = "optionShift",
@@ -192,7 +193,7 @@ local settings: OmniWMSettings = {
         windowResizeFingerCount = 3,
         workspaceSwipeAxis = "vertical",
         workspaceSwipeEdgeBehavior = "cycle",
-        workspaceSwipeEnabled = false,
+        workspaceSwipeEnabled = true,
         workspaceSwipeFingerCount = 3,
         workspaceSwipeSensitivity = 1,
     },
@@ -439,19 +440,19 @@ local settings: OmniWMSettings = {
             id = "switchWorkspace.previous",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Left Arrow",
             id = "focus.left",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Down Arrow",
             id = "focus.down",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Up Arrow",
             id = "focus.up",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Right Arrow",
             id = "focus.right",
         },
         {
@@ -551,19 +552,19 @@ local settings: OmniWMSettings = {
             id = "moveColumnToWorkspace.8",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Shift+Left Arrow",
             id = "move.left",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Shift+Down Arrow",
             id = "move.down",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Shift+Up Arrow",
             id = "move.up",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Shift+Right Arrow",
             id = "move.right",
         },
         {
@@ -635,7 +636,7 @@ local settings: OmniWMSettings = {
             id = "moveWindowToMonitor.down",
         },
         {
-            binding = "Unassigned",
+            binding = "Control+Option+Return",
             id = "toggleFullscreen",
         },
         {
@@ -787,11 +788,11 @@ local settings: OmniWMSettings = {
             id = "moveColumnToIndex.9",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Command+Right Arrow",
             id = "cycleSizeForward",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Command+Left Arrow",
             id = "cycleSizeBackward",
         },
         {
@@ -811,7 +812,7 @@ local settings: OmniWMSettings = {
             id = "cycleWindowSecondarySpanBackward",
         },
         {
-            binding = "Unassigned",
+            binding = "Option+Command+Return",
             id = "toggleContainerFullPrimarySpan",
         },
         {
@@ -1202,7 +1203,14 @@ local settings: OmniWMSettings = {
     monitorBarOverrides = {},
     monitorDwindleOverrides = {},
     monitorGapOverrides = {},
-    monitorNiriOverrides = {},
+    monitorNiriOverrides = {
+        {
+            defaultContainerPrimarySpan = 0.6666666666666666,
+            id = "3AA9EAF7-618C-4F1E-A98D-5D6AA3ECD662",
+            monitorDisplayUUID = "37D8832A-2D66-02CA-B9F7-8F30A301B230",
+            monitorName = "Integriertes Retina-Display",
+        },
+    },
     monitorOrientationOverrides = {},
     mouseWarp = {
         constrainToArrangement = false,
@@ -1345,13 +1353,13 @@ local settings: OmniWMSettings = {
         backgroundOpacity = 0.1,
         deduplicateAppIcons = false,
         edgeReveal = true,
-        enabled = false,
+        enabled = true,
         excludedBundleIDs = {},
         fullWidth = false,
         fullWidthIgnoresDock = false,
         fullWidthNotchMode = "rightOfNotch",
         height = 24,
-        hideEmptyWorkspaces = false,
+        hideEmptyWorkspaces = true,
         hideInNativeFullscreen = false,
         hoverPreviewsEnabled = true,
         iconOverrides = {},
@@ -1382,6 +1390,7 @@ local settings: OmniWMSettings = {
                 type = "main",
             },
             name = "1",
+            displayName = "📋 Produktivität",
         },
         {
             id = "454CECD4-5E9D-4ED1-95D7-979D48817F5F",
@@ -1448,6 +1457,15 @@ local settings: OmniWMSettings = {
                 type = "main",
             },
             name = "9",
+        },
+        {
+            displayName = "💻 Coding",
+            id = "FE4B4ECD-5C32-4692-A7FD-574F24FC2FD9",
+            layoutType = "default",
+            monitorAssignment = {
+                type = "main",
+            },
+            name = "10",
         },
     },
 }
