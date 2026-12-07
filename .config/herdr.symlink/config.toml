@@ -1,0 +1,24 @@
+onboarding = false
+
+[experimental]
+# Pi inline images use Kitty graphics through Ghostty; experimental in Herdr.
+kitty_graphics = true
+switch_ascii_input_source_in_prefix = true
+
+[ui.toast]
+delivery = "system"
+delay_seconds = 1
+
+[ui.toast.clipboard]
+enabled = true
+position = "bottom-center"
+
+[theme]
+name = "solarized-light"
+
+[keys]
+# Keep layout controls in Herdr prefix mode; leave direct chords to pane apps.
+prefix = "ctrl+b"
+
+[ui]
+agent_panel_sort = "priority"

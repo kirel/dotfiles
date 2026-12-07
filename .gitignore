@@ -4,3 +4,6 @@ vim.symlink/bundle/
 .gitconfig.work
 .secrets.local.sh
 .config/crush.symlink/skills/
+/.config/herdr.symlink/*
+!/.config/herdr.symlink/config.toml
+/.pi/loops/
