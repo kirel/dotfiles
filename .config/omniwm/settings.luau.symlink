@@ -1285,12 +1285,12 @@ local settings: OmniWMSettings = {
     routing = {
         arrangements = {
             {
-                id = "EFA994D9-04C2-4AB1-8148-BE72718D6E29",
+                id = "BBF9FD92-35F9-41B4-9283-C1DDAAACAFE7",
                 monitors = {
                     {
                         gridColumn = 1,
                         gridRow = 0,
-                        monitorDisplayUUID = "33086EA5-0263-482B-A104-99E7A657B0BB",
+                        monitorDisplayUUID = "2FAAC5F9-4640-4AFA-9B83-A384D663092D",
                         monitorName = "P32UD-40",
                     },
                     {
