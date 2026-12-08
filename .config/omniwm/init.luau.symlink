@@ -1,0 +1,55 @@
+local wm = omniwm
+local zen = "app.zen-browser.zen"
+local t3 = "com.t3tools.t3code"
+local pending = {}
+local browserEvents = { filter = { bundleId = zen } }
+local withWindows = { filter = browserEvents.filter, reads = { "windows", "columns", "details" } }
+
+local function placeMeet(event, title)
+    if not title or not (title == "Meet — Little Zen" or title:match("^Meet %- .+ — Little Zen$")) then
+        return
+    end
+    pending[event.id] = nil
+
+    local meet, anchor
+    for _, window in ipairs(event.windows or {}) do
+        if window.id == event.id then
+            meet = window
+        elseif window.bundleId == t3 and window.column and not window.fullscreen and not window.appHidden
+            and (not anchor or (window.focusRank or math.huge) < (anchor.focusRank or math.huge)) then
+            anchor = window
+        end
+    end
+    if not meet or not meet.column or meet.fullscreen or not anchor then return end
+
+    local slot = anchor.column + 1
+    if meet.workspace ~= anchor.workspace then
+        wm.dispatch("window", "move-to-workspace", meet.id, anchor.workspace)
+    elseif meet.columnSize == 1 then
+        -- Removing a column to the left shifts the anchor one slot left.
+        if meet.column < anchor.column then slot = slot - 1 end
+    end
+    if meet.workspace ~= anchor.workspace or meet.column ~= slot or meet.columnSize ~= 1 then
+        wm.dispatch("window", "place-in-own-column", meet.id, slot)
+    end
+    wm.dispatch("window", "focus", meet.id)
+end
+
+wm.on("window.open", function(event)
+    pending[event.id] = true
+    for _, window in ipairs(event.windows or {}) do
+        if window.id == event.id then
+            placeMeet(event, window.title)
+            return
+        end
+    end
+end, withWindows)
+
+-- Little Zen can be admitted before the page supplies its title.
+wm.on("window.title", function(event)
+    if pending[event.id] then placeMeet(event, event.title) end
+end, withWindows)
+
+wm.on("window.close", function(event)
+    pending[event.id] = nil
+end, browserEvents)
